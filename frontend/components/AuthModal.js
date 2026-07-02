@@ -27,8 +27,6 @@ export default function AuthModal() {
     openAuthModal,
     login,
     register,
-    registerRequest,
-    verifyOtp,
     socialLogin
   } = useAuth();
 
@@ -49,7 +47,6 @@ export default function AuthModal() {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [otpCode, setOtpCode] = useState('');
 
   // UI States
   const [loading, setLoading] = useState(false);
@@ -66,19 +63,14 @@ export default function AuthModal() {
     setError('');
     setSuccess('');
     setLoading(false);
+    setEmail('');
+    setPassword('');
+    setName('');
+    setConfirmPassword('');
     setShowPassword(false);
     setShowConfirmPassword(false);
     setSocialEmail('');
     setSocialPassword('');
-    setOtpCode('');
-
-    // Only clear form fields if we are NOT on the OTP verification tab
-    if (authModalTab !== 'otp-verify') {
-      setEmail('');
-      setPassword('');
-      setName('');
-      setConfirmPassword('');
-    }
   }, [authModalTab, isAuthModalOpen]);
 
   // Sync modal class with body element to trigger backdrop blur
@@ -130,7 +122,7 @@ export default function AuthModal() {
     }
   };
 
-  // Submit standard Email/Password/Name Signup Request
+  // Submit standard Email/Password/Name Signup
   const handleSignupSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -162,48 +154,9 @@ export default function AuthModal() {
       return;
     }
 
-    const result = await registerRequest({ name, email, password });
-    if (result.success) {
-      setSuccess(t('auth.otpSent') || 'Verification code sent to your email.');
-      setLoading(false);
-      setAuthModalTab('otp-verify');
-    } else {
-      setError(result.error);
-      setLoading(false);
-    }
-  };
-
-  // Submit OTP Verification
-  const handleOtpSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setLoading(true);
-
-    if (!otpCode || otpCode.length !== 6) {
-      setError(t('auth.invalidOtp') || 'Please enter a valid 6-digit verification code.');
-      setLoading(false);
-      return;
-    }
-
-    const result = await verifyOtp({ email, otp: otpCode });
+    const result = await register({ name, email, password });
     if (result.success) {
       closeAuthModal();
-    } else {
-      setError(result.error);
-      setLoading(false);
-    }
-  };
-
-  // Resend OTP
-  const handleResendOtp = async () => {
-    setError('');
-    setSuccess('');
-    setLoading(true);
-
-    const result = await registerRequest({ name, email, password });
-    if (result.success) {
-      setSuccess(t('auth.otpSent') || 'Verification code resent successfully.');
-      setLoading(false);
     } else {
       setError(result.error);
       setLoading(false);
@@ -639,59 +592,6 @@ export default function AuthModal() {
                 </motion.div>
               )}
 
-              {/* ── TAB: OTP VERIFICATION ── */}
-              {authModalTab === 'otp-verify' && (
-                <motion.div
-                  key="otp-verify"
-                  custom={direction}
-                  variants={formVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
-                >
-                  <div className={styles.header}>
-                    <h2 className={styles.title}>{t('auth.verifyEmail') || 'Verify Your Email'}</h2>
-                    <p className={styles.subtitle}>
-                      {t('auth.otpSentTo') || 'We have sent a verification code to:'} <br />
-                      <strong style={{ color: '#1ba098' }}>{email}</strong>
-                    </p>
-                  </div>
-
-                  <form onSubmit={handleOtpSubmit} className={styles.form} noValidate>
-                    <div className={styles.fieldGroup}>
-                      <label className={styles.label}>{t('auth.verificationCode') || 'Verification Code'}</label>
-                      <div className={styles.inputWrapper}>
-                        <input
-                          type="text"
-                          maxLength={6}
-                          value={otpCode}
-                          onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                          className={styles.input}
-                          placeholder="123456"
-                          style={{ letterSpacing: '4px', textAlign: 'center', fontSize: '1.2rem' }}
-                          required
-                        />
-                        <span className={styles.fieldIcon}><FaCheckCircle /></span>
-                      </div>
-                    </div>
-
-                    <button type="submit" className={styles.submitBtn} disabled={loading}>
-                      {loading && <span className={styles.spinner} />}
-                      {loading ? t('common.loading') || 'Verifying...' : t('auth.verifyBtn') || 'Verify & Create Account'}
-                    </button>
-
-                    <div className={styles.formOptions} style={{ justifyContent: 'center', marginTop: 16, flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-                      <span className={styles.toggleLink} onClick={handleResendOtp}>
-                        {t('auth.resendOtp') || 'Resend Verification Code'}
-                      </span>
-                      <span className={styles.toggleLink} onClick={() => setAuthModalTab('signup')} style={{ opacity: 0.6, fontSize: '0.85rem' }}>
-                        {t('auth.backToSignup') || 'Back to Sign Up'}
-                      </span>
-                    </div>
-                  </form>
-                </motion.div>
-              )}
-
               {/* ── TAB: FORGOT PASSWORD ── */}
               {authModalTab === 'forgot' && (
                 <motion.div
@@ -774,14 +674,14 @@ export default function AuthModal() {
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>{t('auth.oauthToken') || 'OAuth Access Token (Leave empty for mock)'}</label>
+                      <label className={styles.label}>{t('auth.oauthToken') || 'Password'}</label>
                       <div className={styles.inputWrapper}>
                         <input
                           type="password"
                           value={socialPassword}
                           onChange={(e) => setSocialPassword(e.target.value)}
                           className={styles.input}
-                          placeholder="Paste OAuth token (optional)"
+                          placeholder="Password"
                         />
                         <span className={styles.fieldIcon}><FaLock /></span>
                       </div>
@@ -836,14 +736,14 @@ export default function AuthModal() {
                     </div>
 
                     <div className={styles.fieldGroup}>
-                      <label className={styles.label}>{t('auth.oauthToken') || 'OAuth Access Token (Leave empty for mock)'}</label>
+                      <label className={styles.label}>{t('auth.oauthToken') || 'Password'}</label>
                       <div className={styles.inputWrapper}>
                         <input
                           type="password"
                           value={socialPassword}
                           onChange={(e) => setSocialPassword(e.target.value)}
                           className={styles.input}
-                          placeholder="Paste OAuth token (optional)"
+                          placeholder="Password"
                         />
                         <span className={styles.fieldIcon}><FaLock /></span>
                       </div>
