@@ -1,4 +1,5 @@
 /** @type {import('next').NextConfig} */
+// Trigger fresh Vercel build to apply Root Directory settings
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true, // Use SWC for faster minification
