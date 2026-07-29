@@ -9,6 +9,22 @@ export default function ExploreCategories() {
   const { t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [cardsToShow, setCardsToShow] = useState(3);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth <= 768) {
+        setCardsToShow(1);
+      } else if (window.innerWidth <= 968) {
+        setCardsToShow(2);
+      } else {
+        setCardsToShow(3);
+      }
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Internal `query` keys are stable for routing; `name` and `description`
   // are translated each render so they update when language changes.
@@ -51,6 +67,14 @@ export default function ExploreCategories() {
     },
   ];
 
+  const maxIndex = Math.max(0, categories.length - cardsToShow);
+
+  useEffect(() => {
+    if (currentIndex > maxIndex) {
+      setCurrentIndex(maxIndex);
+    }
+  }, [maxIndex, currentIndex]);
+
   const handleCategoryClick = (query) => {
     if (query === 'all') {
       router.push('/home');
@@ -62,14 +86,14 @@ export default function ExploreCategories() {
   const handlePrev = () => {
     if (isTransitioning) return;
     setIsTransitioning(true);
-    setCurrentIndex((prev) => (prev === 0 ? categories.length - 1 : prev - 1));
+    setCurrentIndex((prev) => (prev === 0 ? maxIndex : prev - 1));
     setTimeout(() => setIsTransitioning(false), 600);
   };
 
   const handleNext = () => {
     if (isTransitioning) return;
     setIsTransitioning(true);
-    setCurrentIndex((prev) => (prev >= categories.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
     setTimeout(() => setIsTransitioning(false), 600);
   };
 
@@ -104,7 +128,7 @@ export default function ExploreCategories() {
             <div 
               className={styles.categoriesTrack}
               style={{ 
-                transform: `translateX(calc(-${currentIndex * (100 / 3)}%))`,
+                transform: `translateX(-${currentIndex * (100 / cardsToShow)}%)`,
                 transition: isTransitioning ? 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)' : 'none'
               }}
             >
@@ -145,7 +169,7 @@ export default function ExploreCategories() {
 
         {/* Dots Indicator */}
         <div className={styles.dotsContainer}>
-          {Array.from({ length: categories.length }).map((_, index) => (
+          {Array.from({ length: maxIndex + 1 }).map((_, index) => (
             <button
               key={index}
               className={`${styles.dot} ${index === currentIndex ? styles.dotActive : ''}`}

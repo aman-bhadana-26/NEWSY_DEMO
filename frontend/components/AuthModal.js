@@ -443,19 +443,7 @@ export default function AuthModal() {
                     </button>
                   </form>
 
-                  {/* Divider */}
-                  <div className={styles.divider}>
-                    <div className={styles.dividerLine} />
-                    <span className={styles.dividerText}>{t('auth.orContinueWith') || 'Or continue with'}</span>
-                    <div className={styles.dividerLine} />
-                  </div>
 
-                  {/* Social Buttons */}
-                  <div className={styles.socialGrid}>
-                    <button type="button" className={styles.socialBtn} onClick={() => handleSocialClick('Google')}>
-                      <FaGoogle className={`${styles.socialBtnIcon} ${styles.googleIcon}`} />
-                    </button>
-                  </div>
                 </motion.div>
               )}
 
@@ -576,19 +564,7 @@ export default function AuthModal() {
                     </button>
                   </form>
 
-                  {/* Divider */}
-                  <div className={styles.divider}>
-                    <div className={styles.dividerLine} />
-                    <span className={styles.dividerText}>{t('auth.orContinueWith') || 'Or continue with'}</span>
-                    <div className={styles.dividerLine} />
-                  </div>
 
-                  {/* Social Buttons */}
-                  <div className={styles.socialGrid}>
-                    <button type="button" className={styles.socialBtn} onClick={() => handleSocialClick('Google')}>
-                      <FaGoogle className={`${styles.socialBtnIcon} ${styles.googleIcon}`} />
-                    </button>
-                  </div>
                 </motion.div>
               )}
 

@@ -61,7 +61,7 @@ function HeroScene() {
   const ACCENT_FROM = Math.min(2, heroWords.length);
 
   return (
-    <div ref={containerRef} style={{ height: '140vh', position: 'relative' }}>
+    <div ref={containerRef} className={styles.heroContainer}>
       <div className={styles.heroSticky}>
 
         {/* ── Aurora background ─────────────────────────────── */}

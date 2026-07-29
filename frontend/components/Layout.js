@@ -158,6 +158,7 @@ const Layout = ({ children, title = 'NEWSY TECH - Latest Technology News', show3
             width: '100%',
             margin: 0,
             padding: 0,
+            overflowX: 'hidden',
           }}>
             {children}
           </main>

@@ -965,6 +965,10 @@
     padding: 0 20px;
   }
 
+  .menuButton {
+    display: none;
+  }
+
   .navLinks {
     display: none;
   }
@@ -1005,6 +1009,14 @@
     background: linear-gradient(180deg, #0a1628 0%, #051020 100%);
     padding: 20px;
     border-top: 1px solid rgba(27, 160, 152, 0.2);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
   }
 }
 
@@ -1035,6 +1047,11 @@
 
   .authButtons {
     gap: 10px;
+  }
+
+  .btnLogin,
+  .btnSignup {
+    display: none;
   }
 
   .filterBadge {

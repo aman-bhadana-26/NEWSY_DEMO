@@ -237,6 +237,7 @@ const Navbar = ({ className = '' }) => {
             className={styles.menuButton}
             onMouseEnter={handleSideMenuMouseEnter}
             onMouseLeave={handleSideMenuMouseLeave}
+            onClick={toggleSideMenu}
             title={t('nav.menu')}
           >
             <FaBars />
@@ -672,7 +673,7 @@ const Navbar = ({ className = '' }) => {
       {sideMenuOpen && (
         <>
           {/* Overlay */}
-          <div className={styles.sideMenuOverlay}></div>
+          <div className={styles.sideMenuOverlay} onClick={() => setSideMenuOpen(false)}></div>
 
           {/* Side Menu Panel */}
           <div

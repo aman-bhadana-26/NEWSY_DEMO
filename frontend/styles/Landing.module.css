@@ -26,6 +26,11 @@
   background-clip: text;
 }
 
+.heroContainer {
+  height: 140vh;
+  position: relative;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    SCENE 1 – HERO
 ═══════════════════════════════════════════════════════════════ */
@@ -1033,18 +1038,34 @@
    RESPONSIVE
 ═══════════════════════════════════════════════════════════════ */
 @media (max-width: 900px) {
+  .heroContainer {
+    height: auto !important;
+  }
+
+  .heroSticky {
+    position: relative !important;
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+  }
+
   .heroGrid {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding-top: 40px;
+    padding-top: 100px;
+    padding-bottom: 50px;
     text-align: center;
     gap: 24px;
+    height: auto;
   }
 
   .heroCardWrapper {
-    display: none;
+    display: block !important;
+    width: 100%;
+    max-width: 480px;
+    margin: 30px auto 0 auto;
   }
 
   .heroCopy {
